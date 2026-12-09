@@ -10,9 +10,12 @@ def fibonacci(n):
         return 1
     return fibonacci(n - 1) + fibonacci(n - 2)
 
-print("==================================================")
-print("            MATHEMATICS LEARNING TOOL             ")
-print("==================================================")
+f = open("math_results.txt", "a")
+f.close()
+
+print("==========================================")
+print("       MATHEMATICS LEARNING TOOL")
+print("==========================================")
 
 while True:
     print("\nSelect an operation:")
@@ -20,29 +23,39 @@ while True:
     print("2. Generate Fibonacci Series")
     print("3. Exit")
 
-    choice = input("\nEnter choice (1-3): ")
+    ch = input("\nEnter choice (1-3): ")
 
-    if choice == "1":
+    if ch == "1":
         n = int(input("Enter a non-negative integer: "))
         if n < 0:
             print("[ERROR] Please enter a non-negative integer.")
         else:
             ans = factorial(n)
-            print("[RESULT] Factorial of " + str(n) + " (" + str(n) + "!) = " + str(ans))
+            res = "Factorial of " + str(n) + " (" + str(n) + "!) = " + str(ans)
+            print("[RESULT]", res)
 
-    elif choice == "2":
+            f = open("math_results.txt", "a")
+            f.write(res + "\n")
+            f.close()
+
+    elif ch == "2":
         terms = int(input("Enter number of terms to generate: "))
         if terms <= 0:
-            print("[ERROR] Number of terms must be positive.")
+            print("[ERROR] Please enter a positive number of terms.")
         else:
             series = []
             for i in range(terms):
                 series.append(fibonacci(i))
-            print("[RESULT] Fibonacci series (" + str(terms) + " terms):", series)
+            res = "Fibonacci series (" + str(terms) + " terms): " + str(series)
+            print("[RESULT]", res)
 
-    elif choice == "3":
-        print("Thank you for using the Mathematics Learning Tool. Goodbye!")
+            f = open("math_results.txt", "a")
+            f.write(res + "\n")
+            f.close()
+
+    elif ch == "3":
+        print("\nThank you for using the Mathematics Learning Tool. Goodbye!")
         break
 
     else:
-        print("Invalid choice! Please select between 1 and 3.")
+        print("\nInvalid choice! Please enter a number between 1 and 3.")

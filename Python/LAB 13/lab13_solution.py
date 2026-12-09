@@ -1,7 +1,12 @@
-print("     INVENTORY CONTROL SYSTEM")
+f = open("inventory.txt", "r")
+items = []
+for line in f:
+    items.append(line.strip())
+f.close()
 
-
-inventory = ["Notebook", "Pen", "Eraser", "Ruler"]
+print("========================================")
+print("        INVENTORY CONTROL SYSTEM")
+print("========================================")
 
 while True:
     print("\nSelect an operation:")
@@ -10,37 +15,55 @@ while True:
     print("3. Remove Item")
     print("4. Sort Inventory")
     print("5. Exit")
-    
-    choice = input("\nEnter your choice (1-5): ")
-    
-    if choice == '1':
+
+    ch = input("\nEnter your choice (1-5): ")
+
+    if ch == "1":
         print("\n--- Current Inventory ---")
-        for index, item in enumerate(inventory, start=1):
-            print(f"{index}. {item}")
-            
-    elif choice == '2':
-        new_item = input("Enter item name to add: ")
-        inventory.append(new_item)
-        print(f"[SUCCESS] \"{new_item}\" added to inventory.")
-        
-    elif choice == '3':
-        item_to_remove = input("Enter item name to remove: ")
-        if item_to_remove in inventory:
-            inventory.remove(item_to_remove)
-            print(f"[SUCCESS] \"{item_to_remove}\" removed from inventory.")
+        for i in range(len(items)):
+            print(str(i + 1) + ". " + items[i])
+
+    elif ch == "2":
+        name = input("Enter item name to add: ")
+        items.append(name)
+
+        f = open("inventory.txt", "w")
+        for x in items:
+            f.write(x + "\n")
+        f.close()
+
+        print('[SUCCESS] "' + name + '" added to inventory.')
+
+    elif ch == "3":
+        name = input("Enter item name to remove: ")
+        if name in items:
+            items.remove(name)
+
+            f = open("inventory.txt", "w")
+            for x in items:
+                f.write(x + "\n")
+            f.close()
+
+            print('[SUCCESS] "' + name + '" removed from inventory.')
         else:
-            print(f"[ERROR] \"{item_to_remove}\" not found in inventory.")
-            
-    elif choice == '4':
-        inventory.sort()
+            print('[ERROR] "' + name + '" not found in inventory.')
+
+    elif ch == "4":
+        items.sort()
+
+        f = open("inventory.txt", "w")
+        for x in items:
+            f.write(x + "\n")
+        f.close()
+
         print("\n[SUCCESS] Inventory sorted alphabetically.")
         print("Updated Inventory:")
-        for index, item in enumerate(inventory, start=1):
-            print(f"{index}. {item}")
-            
-    elif choice == '5':
-        print("Exiting program. Goodbye!")
+        for i in range(len(items)):
+            print(str(i + 1) + ". " + items[i])
+
+    elif ch == "5":
+        print("\nExiting Inventory Control System. Goodbye!")
         break
-        
+
     else:
-        print("[ERROR] Invalid choice. Please enter a number between 1 and 5.")
+        print("\nInvalid choice! Please enter a number between 1 and 5.")

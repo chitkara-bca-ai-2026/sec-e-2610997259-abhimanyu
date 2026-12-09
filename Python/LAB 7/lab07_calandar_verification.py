@@ -1,35 +1,39 @@
-
-print("====================================================")
-print("             CALENDAR VERIFICATION SYSTEM")
-print("====================================================")
+print("========================================")
+print("      CALENDAR VERIFICATION SYSTEM")
+print("========================================")
 
 year = int(input("Enter year: "))
 
 if year <= 0:
-    print("Error: Please enter a positive integer greater than 0[cite: 8].")
+    print("\nError: Please enter a positive year greater than 0.")
 else:
-    print("-" * 52)
-    
     if year % 100 == 0:
         if year % 400 == 0:
             status = "LEAP YEAR"
-            days_in_year = 366
-            days_in_feb = 29
+            days = 366
+            feb = 29
             reason = "Century year divisible by 400"
         else:
             status = "COMMON YEAR"
-            days_in_year = 365
-            days_in_feb = 28
+            days = 365
+            feb = 28
             reason = "Century year not divisible by 400"
     else:
         if year % 4 == 0:
             status = "LEAP YEAR"
-            days_in_year = 366
-            days_in_feb = 29
+            days = 366
+            feb = 29
             reason = "Divisible by 4 and not a century year"
         else:
             status = "COMMON YEAR"
-            days_in_year = 365
-            days_in_feb = 28
+            days = 365
+            feb = 28
             reason = "Not divisible by 4"
 
+    print("\n----------------------------------------")
+    print("Year:", year)
+    print("Status:", status)
+    print("Days in Year:", days, "days")
+    print("Days in February:", feb, "days")
+    print("Reason:", reason)
+    print("----------------------------------------")
