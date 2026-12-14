@@ -1,0 +1,8 @@
+BOOK|Python Crash Course|Eric Matthes|2019|Programming
+BOOK|Automate the Boring Stuff|Al Sweigart|2020|Programming
+BOOK|Artificial Intelligence: A Modern Approach|Stuart Russell|2021|AI
+BOOK|Clean Code|Robert C. Martin|2008|Software Engineering
+WISH|AI
+WISH|Cloud Computing
+WISH|Robotics
+WISH|Cybersecurity
